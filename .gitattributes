@@ -3,3 +3,5 @@
 *.jpeg binary
 *.png binary
 *.ico binary
+*.zip binary
+*.webp binary
