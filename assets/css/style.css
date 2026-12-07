@@ -11,6 +11,33 @@
 
 [hidden] { display: none !important; }
 
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--text);
+  color: var(--bg);
+  font-family: Arial, sans-serif;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 0.5rem; color: var(--bg); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+nav.site-nav a { display: inline-block; padding: 0.5rem 0.25rem; }
+footer.site-footer a { display: inline-block; padding: 0.4rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
 body {
   margin: 0;
   background: var(--bg);
