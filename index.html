@@ -73,10 +73,30 @@
       <h3>Beton Bash 2027</h3>
       <p class="meta">Samstag, 11.09.2027 · Herrenteich 1, 68766 Hockenheim</p>
       <p>Fünf Bands. Eine Betonpiste. Kein Bullshit.</p>
+      <p>
+        <span data-presale="pre">Vorverkauf startet am 18.12.2026 um 16:30 Uhr.</span>
+        <span data-presale="live" hidden>Der Vorverkauf läuft.</span>
+      </p>
       <a class="btn" href="https://www.beton-bash.de" target="_blank" rel="noopener">Zur Beton-Bash Seite</a>
+      <a class="btn" data-presale="live" hidden href="https://eventfrog.de/beton_bash" target="_blank" rel="noopener" style="margin-left:0.5rem;">Tickets</a>
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var launch = new Date('2026-12-18T16:30:00+01:00').getTime();
+    function update() {
+      var live = Date.now() >= launch;
+      document.querySelectorAll('[data-presale]').forEach(function (el) {
+        el.hidden = (el.getAttribute('data-presale') === 'live') !== live;
+      });
+    }
+    update();
+    var wait = launch - Date.now();
+    if (wait > 0 && wait < 2147483647) setTimeout(update, wait);
+  })();
+</script>
 
 <section id="kontakt">
   <div class="container">
